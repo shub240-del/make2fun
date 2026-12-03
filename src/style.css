@@ -225,3 +225,27 @@ select:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
   .rating-panel{padding:10px}
   .mode-option{padding:7px}
 }
+
+/* Template picker — browse the original art by name or emotion */
+.template-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:10px 0 18px;padding:2px}
+.template-chip{display:flex;flex-direction:column;gap:2px;padding:0 0 8px;background:rgba(255,255,255,.04);border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;overflow:hidden;color:inherit;font:inherit}
+.template-chip img{width:100%;aspect-ratio:640/420;object-fit:cover;display:block;border-radius:10px 10px 0 0}
+.template-chip b{font-size:.82rem;padding:6px 8px 0;line-height:1.2}
+.template-chip span{font-size:.68rem;opacity:.62;padding:0 8px;line-height:1.25}
+.template-chip:hover{background:rgba(255,255,255,.08)}
+.template-chip.chosen{border-color:currentColor;background:rgba(255,255,255,.1)}
+.template-chip:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+/* Cap the height only where there is room to scroll inside the panel. On a phone the
+   grid flows with the page instead: a fixed cap clipped the last row mid-card. */
+@media (min-width:860px){.template-grid{max-height:340px;overflow-y:auto}}
+@media (max-width:540px){.template-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}}
+#studio-pick{margin-top:6px}
+
+/* Reveal sequence — cards flip in lowest-score first, so the winner lands last. */
+.reveal-stage{perspective:1400px}
+.reveal-stage .ballot-card{transform-style:preserve-3d;will-change:transform,opacity}
+.reveal-stage .ballot-card.winner,.reveal-stage .ballot-card.tied{border-color:#e9ff6a;box-shadow:0 0 0 1px #e9ff6a55,0 8px 30px -12px #e9ff6a66}
+@media (prefers-reduced-motion:reduce){
+  .reveal-stage .ballot-card{will-change:auto}
+  .reveal-stage{perspective:none}
+}
