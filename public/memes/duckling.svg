@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs><linearGradient id="dg" x2="0" y2="1"><stop stop-color="#3a2340"/><stop offset=".6" stop-color="#8d3f3c"/><stop offset="1" stop-color="#d9873f"/></linearGradient><radialGradient id="fl"><stop stop-color="#ffd98a"/><stop offset="1" stop-color="#c2502c" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#dg)" d="M0 0h640v420H0z"/>
+<circle cx="452" cy="250" r="150" fill="url(#fl)" opacity=".85"/>
+<path d="M398 300h150v120H398z" fill="#4a2a33"/>
+<path d="M404 300h40l-8-70h-24zm60 0h44l6-56h-40zm66 0h30l4-46h-30z" fill="#6d3b38"/>
+<path d="M418 248q10-40 30-10 16-30 28 4 12-26 24 8 10-22 20 12l-10 46h-96z" fill="#f2a24a" opacity=".9"/>
+<path d="M430 236q8-30 22-8 12-22 20 4 10-18 16 10l-6 28h-62z" fill="#ffd77f" opacity=".85"/>
+<g fill="#6f4038" opacity=".7"><circle cx="372" cy="150" r="9"/><circle cx="546" cy="180" r="7"/><circle cx="470" cy="112" r="6"/></g>
+<path d="M0 352h640v68H0z" fill="#38222e"/>
+<ellipse cx="206" cy="364" rx="118" ry="20" fill="#20141d" opacity=".6"/>
+<path d="M176 346h20l-2 34h-16zm42 0h20l4 34h-18z" fill="#e59138" stroke="#8d4f28" stroke-width="4"/>
+<path d="M160 378h44l-4 10h-36zm52 0h46l4 10h-44z" fill="#f0a84a"/>
+<ellipse cx="206" cy="268" rx="104" ry="88" fill="#f5c54e"/>
+<ellipse cx="190" cy="282" rx="80" ry="68" fill="#fcdc7c"/>
+<path d="M300 244q40 0 48 34-28 24-58 8z" fill="#e8b23f"/>
+<ellipse cx="192" cy="166" rx="78" ry="70" fill="#f8cf5c"/>
+<ellipse cx="178" cy="178" rx="56" ry="50" fill="#fde28b"/>
+<path d="M150 108q-6-30 20-32 10 18-4 36z" fill="#f0bc44"/>
+<path d="M232 170q44-16 58 10-26 24-58 10z" fill="#ef9a35" stroke="#9c5a26" stroke-width="3"/>
+<path d="M234 182q40-6 54 4-26 14-54 6z" fill="#d9802b"/>
+<ellipse cx="186" cy="152" rx="17" ry="15" fill="#fffaf0"/>
+<circle cx="190" cy="155" r="8" fill="#2a1a20"/><circle cx="187" cy="151" r="3" fill="#fff"/>
+<path d="M168 132q18-12 36-4" fill="none" stroke="#9c5a26" stroke-width="6" stroke-linecap="round"/>
+<path d="M206 206q22 10 40-4" fill="none" stroke="#b8701f" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="146" cy="196" rx="14" ry="9" fill="#f29d6e" opacity=".55"/>
+</svg>

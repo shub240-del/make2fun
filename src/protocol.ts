@@ -1,12 +1,18 @@
 export const phases = ['lobby', 'setup', 'punch', 'caption', 'vote', 'reveal', 'final'] as const;
 export type Phase = typeof phases[number];
 export const TEMPLATES = [
-  {id:'raccoon', title:'The Midnight Snack', alt:'A startled raccoon caught in the refrigerator light'},
-  {id:'pigeon', title:'The Status Meeting', alt:'A pigeon in a red tie behind an office desk'},
-  {id:'frog', title:'The Backup Plan', alt:'A frog in a rain hat on a tiny raft'},
-  {id:'hamster', title:'Big Ideas', alt:'A tiny orange hamster at a huge podium'},
-  {id:'octopus', title:'On Hold', alt:'A purple octopus trying to answer four telephones'},
-  {id:'cat', title:'Personal Space', alt:'A grumpy cat peering from a very small cardboard box'},
+  {id:'raccoon', title:'The Midnight Snack', vibe:'caught in the act', alt:'A startled raccoon caught in the refrigerator light'},
+  {id:'pigeon', title:'The Status Meeting', vibe:'corporate theatre', alt:'A pigeon in a red tie behind an office desk'},
+  {id:'frog', title:'The Backup Plan', vibe:'barely holding on', alt:'A frog in a rain hat on a tiny raft'},
+  {id:'hamster', title:'Big Ideas', vibe:'punching above your weight', alt:'A tiny orange hamster at a huge podium'},
+  {id:'octopus', title:'On Hold', vibe:'drowning in tabs', alt:'A purple octopus trying to answer four telephones'},
+  {id:'cat', title:'Personal Space', vibe:'leave me alone', alt:'A grumpy cat peering from a very small cardboard box'},
+  {id:'seagull', title:'Deep Breath', vibe:'building up to a rant', alt:'A seagull on a pier taking a huge breath before shrieking'},
+  {id:'capybara', title:'Totally Fine', vibe:'forced smile', alt:'A capybara holding a rigid, unconvincing grin'},
+  {id:'duckling', title:'No Comment', vibe:'smug chaos', alt:'A smirking duckling with a bonfire burning behind it'},
+  {id:'tortoise', title:'The Fork', vibe:'two paths, no good one', alt:'A tortoise stopped at a signpost where the road splits'},
+  {id:'flamingo', title:'Didn’t See It', vibe:'blissfully ignoring', alt:'A flamingo absorbed in its phone while something splashes behind it'},
+  {id:'goat', title:'Big Brain Time', vibe:'escalating self-regard', alt:'A goat haloed by glowing rings, extremely pleased with itself'},
 ] as const;
 export type Meme = {id:string; setup:string; punch:string; template?:number};
 export type Reveal = Meme & {setupAuthor:string; punchAuthor:string; votes:number; ratings?:number; score?:number};
