@@ -240,3 +240,12 @@ select:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
 @media (min-width:860px){.template-grid{max-height:340px;overflow-y:auto}}
 @media (max-width:540px){.template-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}}
 #studio-pick{margin-top:6px}
+
+/* Reveal sequence — cards flip in lowest-score first, so the winner lands last. */
+.reveal-stage{perspective:1400px}
+.reveal-stage .ballot-card{transform-style:preserve-3d;will-change:transform,opacity}
+.reveal-stage .ballot-card.winner,.reveal-stage .ballot-card.tied{border-color:#e9ff6a;box-shadow:0 0 0 1px #e9ff6a55,0 8px 30px -12px #e9ff6a66}
+@media (prefers-reduced-motion:reduce){
+  .reveal-stage .ballot-card{will-change:auto}
+  .reveal-stage{perspective:none}
+}

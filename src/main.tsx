@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState,type FormEvent} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Client,type Room} from '@colyseus/sdk';
+import {RevealSequence} from './reveal-sequence.js';
 import {ABI,AVATARS,CAPTION_MAX,DEFAULT_SETTINGS,MODES,TEMPLATES,type Mode,type Phase,type PrivateView,type Reaction,type Command,type Reveal,type View} from './protocol.js';
 import type {RelayStateInstance} from './schema.js';
 import './style.css';
@@ -45,9 +46,10 @@ function Meme({template,setup,punch,preview=false,image}:{template:number;setup?
   const t=TEMPLATES[template]??TEMPLATES[0];
   return <figure className="meme"><img src={image??'/memes/'+t.id+'.svg'} alt={image?'Your uploaded template':t.alt} draggable="false"/><figcaption><span className={!setup?'placeholder':''}>{setup||(preview?'Your setup goes here':'')}</span><span className={!punch?'placeholder':''}>{punch||(preview?'PUNCHLINE GOES HERE':'')}</span></figcaption></figure>;
 }
-function Details({entry,template,classic=false,relaxed=false}:{entry:Reveal;template:number;classic?:boolean;relaxed?:boolean}){
-  return <article className="ballot-card"><Meme template={entry.template??template} setup={entry.setup} punch={entry.punch}/><div className="credit">{classic?<span><span className="muted">By</span> {entry.punchAuthor}</span>:<><span><span className="muted">Setup</span> {entry.setupAuthor}</span><span><span className="muted">Punchline</span> {entry.punchAuthor}</span></>}{!relaxed&&<b className="vote-chip">{classic?(entry.score??0)+' pts':entry.votes+' '+(entry.votes===1?'vote':'votes')}</b>}</div></article>
+function Details({entry,template,classic=false,chip}:{entry:Reveal;template:number;classic?:boolean;chip?:React.ReactNode}){
+  return <><Meme template={entry.template??template} setup={entry.setup} punch={entry.punch}/><div className="credit">{classic?<span><span className="muted">By</span> {entry.punchAuthor}</span>:<><span><span className="muted">Setup</span> {entry.setupAuthor}</span><span><span className="muted">Punchline</span> {entry.punchAuthor}</span></>}{chip}</div></>
 }
+
 function App(){
   const initial=useRef(parseInvite());
   const route=useRef<Invite|null>(initial.current);
@@ -362,7 +364,7 @@ function App(){
       </>}
       {view.phase==='reveal'&&<>
         {view.skipped&&<div className="vote-status">Voting skipped. At least two memes are needed to award points.</div>}
-        {view.reveal?.length===0?<p>No punchlines were submitted this round.</p>:<div className="ballot">{view.reveal?.map(c=><Details key={c.id} entry={c} template={view.template} classic={!relay} relaxed={settings.mode==='relaxed'}/>)}</div>}
+        {view.reveal?.length===0?<p>No punchlines were submitted this round.</p>:<RevealSequence entries={view.reveal??[]} render={(c,chip)=><Details entry={c} template={view.template} classic={!relay} chip={chip}/>} tally={c=>settings.mode==='relaxed'?null:relay?{value:c.votes??0,label:(c.votes??0)===1?'vote':'votes'}:{value:c.score??0,label:'pts'}}/>}
       </>}
       {view.phase==='final'&&(()=>{
         const ranked=[...view.players].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
