@@ -1,0 +1,20 @@
+services:
+  relay:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RELAY_PORT:-3000}:3000"
+    environment:
+      MAX_ROOMS: "${MAX_ROOMS:-64}"
+      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-http://127.0.0.1:3000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: "1.0"
+    stop_grace_period: 15s

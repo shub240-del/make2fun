@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs><linearGradient id="a"><stop stop-color="#312462"/><stop offset="1" stop-color="#161337"/></linearGradient><radialGradient id="b"><stop stop-color="#ffdc8f"/><stop offset="1" stop-color="#ee8d61"/></radialGradient></defs>
+<path fill="url(#a)" d="M0 0h640v420H0z"/><rect x="170" y="45" width="302" height="332" rx="24" fill="#6b5497" stroke="#9785c5" stroke-width="8"/><rect x="199" y="59" width="244" height="305" rx="12" fill="url(#b)"/>
+<path d="m199 87 244-25v60l-244 76m3 37 239-61v53l-237 67" fill="#fff3b0" opacity=".24"/>
+<path d="M0 363h640v57H0z" fill="#211a42"/><ellipse cx="326" cy="369" rx="136" ry="19" fill="#111128" opacity=".55"/>
+<path d="M359 326q110-120 178-41 23 85-98 84h-81z" fill="#625977"/><path d="M438 257q-1 52 51 98m-17-117q16 52 64 66" fill="none" stroke="#383148" stroke-width="22"/>
+<ellipse cx="308" cy="304" rx="97" ry="69" fill="#807994"/><ellipse cx="306" cy="314" rx="54" ry="46" fill="#d8ccbf"/>
+<path d="M226 211q-27-56-9-64 21-12 59 33m59-6q32-51 58-31 12 10-3 62" fill="#56506d" stroke="#352e4d" stroke-width="7"/>
+<ellipse cx="307" cy="224" rx="102" ry="62" fill="#b7afbc" stroke="#423950" stroke-width="6"/>
+<path d="M216 210q29-34 66-20l24 26 28-24q40-16 65 18-13 43-56 38l-37-18-37 19q-38 3-53-39" fill="#484159"/>
+<ellipse cx="268" cy="216" rx="15" ry="20" fill="#fff9eb"/><ellipse cx="343" cy="215" rx="15" ry="20" fill="#fff9eb"/><circle cx="269" cy="220" r="8" fill="#241e34"/><circle cx="343" cy="219" r="8" fill="#241e34"/><ellipse cx="306" cy="246" rx="35" ry="23" fill="#f1e7d7"/><path d="M291 238q15-13 30 0-2 12-15 14-13-2-15-14" fill="#33273f"/><path d="M300 260q7-8 14 0" stroke="#5a465c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M286 317q25-34 49 0l-7 20h-37z" fill="#e2994a" stroke="#5c4263" stroke-width="4"/><circle cx="301" cy="308" r="3" fill="#925340"/><circle cx="318" cy="315" r="3" fill="#925340"/>
+<g fill="#fbd285"><path d="m137 130 4 13 13 4-13 4-4 13-4-13-13-4 13-4zm362 35 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><circle cx="153" cy="228" r="4"/></g></svg>

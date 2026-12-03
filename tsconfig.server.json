@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"noEmit":false,"outDir":"build","rootDir":"."},"include":["server","src/protocol.ts","src/schema.ts"]}
