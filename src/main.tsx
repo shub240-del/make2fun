@@ -2,6 +2,8 @@ import React,{useEffect,useRef,useState,type FormEvent} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Client,type Room} from '@colyseus/sdk';
 import {RevealSequence} from './reveal-sequence.js';
+import {lazy,Suspense} from 'react';
+const Hero3D=lazy(()=>import('./hero-3d.js'));
 import {ABI,AVATARS,CAPTION_MAX,DEFAULT_SETTINGS,MODES,TEMPLATES,type Mode,type Phase,type PrivateView,type Reaction,type Command,type Reveal,type View} from './protocol.js';
 import type {RelayStateInstance} from './schema.js';
 import './style.css';
@@ -285,7 +287,7 @@ function App(){
         <h1>Same image.<br/>Different <em>chaos.</em></h1>
         <p>A multiplayer meme night. Caption the picture, rate the room’s jokes, and crown the funniest.</p>
         <div className="tags"><span>2–30 FRIENDS</span><span>5 WAYS TO PLAY</span><span>NO ACCOUNTS</span></div>
-        <div className="sample"><div className="sample-label">01 / EXHIBIT A</div><Meme template={0} setup="Me: I’ll just have one snack" punch="Also me at 2:13 a.m."/><div className="sample-credit">SETUP → PUNCHLINE → CHAOS</div></div>
+        <div className="hero-stage"><div className="sample"><div className="sample-label">01 / EXHIBIT A</div><Meme template={0} setup="Me: I’ll just have one snack" punch="Also me at 2:13 a.m."/><div className="sample-credit">SETUP → PUNCHLINE → CHAOS</div></div><Suspense fallback={null}><Hero3D still={window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false}/></Suspense></div>
       </section>
       <section className="entry-panel">
         <div className="eyebrow"><span>{joining?'YOU’RE INVITED':'OPEN A ROOM'}</span></div>
