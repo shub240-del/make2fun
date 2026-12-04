@@ -88,6 +88,60 @@ function Card({map, index, still}: {map: THREE.CanvasTexture; index: number; sti
   </group>;
 }
 
+
+/** One soft radial blob, drawn once and shared by every depth plane. */
+function blobTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const x = c.getContext('2d');
+  if (x) {
+    const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.55, 'rgba(255,255,255,0.38)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 256, 256);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/**
+ * Depth behind the fan. Two very large, very soft planes well behind the
+ * cards, drifting at rates that do not divide into each other. They give the
+ * cards something to move against; on their own they read as haze. Unlit and
+ * additive, so there is no light in the scene and nothing to shade.
+ */
+function Depth({still}: {still: boolean}) {
+  const tex = useMemo(blobTexture, []);
+  const a = useRef<THREE.Mesh>(null);
+  const b = useRef<THREE.Mesh>(null);
+  useFrame(({clock}) => {
+    const t = still ? 0 : clock.getElapsedTime();
+    if (a.current) {
+      a.current.position.x = -1.6 + Math.sin(t * 0.055) * 0.9;
+      a.current.position.y = 0.5 + Math.cos(t * 0.041) * 0.55;
+    }
+    if (b.current) {
+      b.current.position.x = 1.9 + Math.cos(t * 0.037) * 1.0;
+      b.current.position.y = -0.7 + Math.sin(t * 0.049) * 0.6;
+    }
+  });
+  return <group>
+    <mesh ref={a} position={[-1.6, 0.5, -5]}>
+      <planeGeometry args={[7.5, 7.5]}/>
+      <meshBasicMaterial map={tex} transparent opacity={0.3} color="#6d4a9c"
+        blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false}/>
+    </mesh>
+    <mesh ref={b} position={[1.9, -0.7, -6.5]}>
+      <planeGeometry args={[9, 9]}/>
+      <meshBasicMaterial map={tex} transparent opacity={0.22} color="#4a3270"
+        blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false}/>
+    </mesh>
+  </group>;
+}
+
 const SPREAD = 1.72, CARD_W = 2.3;
 
 /** Scales the fan so its full width always fits, phone through desktop. */
@@ -99,18 +153,18 @@ function Fit({children}: {children: React.ReactNode}) {
 }
 
 /** Stops the render loop when the hero is off-screen or the tab is in the background. */
-function Governor({host}: {host: React.RefObject<HTMLDivElement | null>}) {
+function Governor({host, still}: {host: React.RefObject<HTMLDivElement | null>; still: boolean}) {
   const {invalidate, setFrameloop} = useThree();
   useEffect(() => {
     const el = host.current; if (!el) return;
     let visible = true, shown = !document.hidden;
-    const apply = () => { setFrameloop(visible && shown ? 'always' : 'never'); invalidate(); };
+    const apply = () => { setFrameloop(still || !(visible && shown) ? 'never' : 'always'); invalidate(); };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; apply(); }, {threshold: 0.01});
     io.observe(el);
     const onVis = () => { shown = !document.hidden; apply(); };
     document.addEventListener('visibilitychange', onVis);
     return () => { io.disconnect(); document.removeEventListener('visibilitychange', onVis); };
-  }, [host, invalidate, setFrameloop]);
+  }, [host, invalidate, setFrameloop, still]);
   return null;
 }
 
@@ -145,7 +199,8 @@ export default function Hero3D({still}: {still: boolean}) {
   return <Boundary><div className="hero3d" ref={host} aria-hidden="true">
     <Canvas dpr={dpr} camera={{position: [0, 0, 5.8], fov: 42}}
       gl={{antialias: true, powerPreference: 'low-power', alpha: true}}>
-      <Governor host={host}/>
+      <Governor host={host} still={still}/>
+      <Depth still={still}/>
       <Fit>{maps.map((m, i) => <Card key={i} map={m} index={i} still={still}/>)}</Fit>
     </Canvas>
   </div></Boundary>;
