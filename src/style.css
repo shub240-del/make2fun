@@ -264,3 +264,35 @@ select:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
 /* The flat card stays mounted underneath as the fallback for no-WebGL and for
    the moment before the chunk arrives. */
 @media (prefers-reduced-motion:reduce){.hero3d{animation:none}}
+
+/* ---- Animated ground -------------------------------------------------
+   The two soft masses that were baked into body's radial-gradient now live
+   on their own fixed layers and drift. Only `transform` animates, so this
+   composites on the GPU and never triggers layout or paint. The periods are
+   deliberately not multiples of each other, so the pair never resyncs into
+   a visible pulse. The global prefers-reduced-motion rule above already
+   covers ::before/::after, which freezes both at their start frame. */
+html{background:#171120}
+body{background:transparent}
+body::before,body::after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  width:90vmax;height:90vmax;border-radius:50%;
+}
+body::before{
+  top:-42vmax;left:-24vmax;
+  background:radial-gradient(circle closest-side,#54386f 0,#483060 20%,transparent 68%);
+  animation:ground-a 54s ease-in-out infinite alternate;
+}
+body::after{
+  bottom:-46vmax;right:-28vmax;
+  background:radial-gradient(circle closest-side,#3b2659 0,#31204c 22%,transparent 70%);
+  animation:ground-b 71s ease-in-out infinite alternate;
+}
+@keyframes ground-a{
+  from{transform:translate3d(7vmax,4vmax,0) scale(1.13)}
+  to{transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes ground-b{
+  from{transform:translate3d(-6vmax,-5vmax,0) scale(1.07)}
+  to{transform:translate3d(0,0,0) scale(1)}
+}
